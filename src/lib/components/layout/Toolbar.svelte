@@ -3,6 +3,7 @@
   import { slides } from '$lib/stores/slides.svelte';
   import { volume } from '$lib/stores/volume.svelte';
   import { mode } from '$lib/stores/mode.svelte';
+  import { cloud } from '$lib/stores/cloud.svelte';
   import type { AppMode } from '$lib/types';
   import type VolumeViewer from '$lib/components/viewer/VolumeViewer.svelte';
 
@@ -101,6 +102,9 @@
       <button class="btn btn-primary" onclick={handleOpenSlide} disabled={loading}>
         {loading ? 'Opening...' : 'Open Slide'}
       </button>
+      <button class="btn btn-secondary" onclick={() => cloud.dialogOpen = true}>
+        Remote
+      </button>
     {/if}
   </div>
 
@@ -189,6 +193,17 @@
 
   .btn-primary:hover:not(:disabled) {
     background: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--text-primary);
   }
 
   .btn-mode {

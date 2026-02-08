@@ -14,6 +14,11 @@ pub struct SlideInfo {
     pub tile_overlap: u32,
     pub format: String,
     pub levels: u32,
+    pub source: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub remote_url: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub gdrive_cache_key: Option<String>,
 }
 
 #[tauri::command]
@@ -44,6 +49,9 @@ pub fn get_slide_info(path: String) -> Result<SlideInfo, String> {
             tile_overlap: 0,
             format: ext,
             levels: 1,
+            source: "local".to_string(),
+            remote_url: None,
+            gdrive_cache_key: None,
         }),
         _ => Err(format!("Unsupported file type: {}", ext)),
     }
@@ -73,6 +81,9 @@ fn parse_dzi(path: &str, name: &str) -> Result<SlideInfo, String> {
         tile_overlap: overlap,
         format,
         levels,
+        source: "local".to_string(),
+        remote_url: None,
+        gdrive_cache_key: None,
     })
 }
 

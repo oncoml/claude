@@ -18,6 +18,8 @@ export interface Point {
   y: number;
 }
 
+export type SlideSource = 'local' | 'url' | 'iiif' | 'gdrive';
+
 export interface SlideInfo {
   id: string;
   name: string;
@@ -29,6 +31,9 @@ export interface SlideInfo {
   tileOverlap: number;
   format: string;
   levels: number;
+  source: SlideSource;
+  remoteUrl?: string;
+  gdriveCacheKey?: string;
 }
 
 export interface Annotation {
@@ -132,4 +137,25 @@ export interface InferenceRequest {
   modelType?: string;
   labels?: string[];
   confidenceThreshold?: number;
+}
+
+// Cloud / remote source types
+
+export interface GdriveAuthState {
+  authenticated: boolean;
+  userEmail: string | null;
+  accessToken: string | null;
+}
+
+export interface GdriveFile {
+  id: string;
+  name: string;
+  mimeType: string;
+  isFolder: boolean;
+}
+
+export interface GdriveDziInfo {
+  dziFileId: string;
+  cacheKey: string;
+  slideInfo: SlideInfo;
 }

@@ -7,6 +7,7 @@
   import VolumeSidebar from '$lib/components/volume/VolumeSidebar.svelte';
   import FilterSidebar from '$lib/components/filters/FilterSidebar.svelte';
   import MlSidebar from '$lib/components/ml/MlSidebar.svelte';
+  import RemoteDialog from '$lib/components/cloud/RemoteDialog.svelte';
   import { slides } from '$lib/stores/slides.svelte';
   import { volume } from '$lib/stores/volume.svelte';
   import { mode } from '$lib/stores/mode.svelte';
@@ -44,7 +45,7 @@
       {:else}
         <div class="empty-state">
           <p class="empty-title">No slide loaded</p>
-          <p class="empty-hint">Click "Open Slide" to load a DZI or image file</p>
+          <p class="empty-hint">Click "Open Slide" for local files or "Remote" for URLs, IIIF, or Google Drive</p>
         </div>
       {/if}
       {#if showAnnotationSidebar}
@@ -60,6 +61,7 @@
   </main>
 
   <StatusBar />
+  <RemoteDialog />
 </div>
 
 <style>

@@ -1,6 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { open, save } from '@tauri-apps/plugin-dialog';
-import type { SlideInfo, VolumeInfo, PythonEnvStatus, InferenceRequest } from '$lib/types';
+import type { SlideInfo, VolumeInfo, PythonEnvStatus, InferenceRequest, GdriveAuthState, GdriveFile, GdriveDziInfo } from '$lib/types';
 
 const SLIDE_PROTOCOL = 'slide://localhost';
 
@@ -105,4 +105,38 @@ export async function pickExportPath(): Promise<string | null> {
 
 export async function exportJson(path: string, data: string): Promise<void> {
   return invoke('export_json', { path, data });
+}
+
+export async function openUrl(url: string): Promise<void> {
+  return invoke('open_url', { url });
+}
+
+// Cloud / remote functions
+
+export async function getRemoteDziInfo(url: string): Promise<SlideInfo> {
+  return invoke<SlideInfo>('get_remote_dzi_info', { url });
+}
+
+export async function gdriveAuthStart(): Promise<{ authUrl: string }> {
+  return invoke<{ authUrl: string }>('gdrive_auth_start');
+}
+
+export async function gdriveAuthStatus(): Promise<GdriveAuthState> {
+  return invoke<GdriveAuthState>('gdrive_auth_status');
+}
+
+export async function gdriveAuthLogout(): Promise<void> {
+  return invoke('gdrive_auth_logout');
+}
+
+export async function gdriveListFolder(folderId?: string): Promise<GdriveFile[]> {
+  return invoke<GdriveFile[]>('gdrive_list_folder', { folderId: folderId ?? null });
+}
+
+export async function gdriveScanDzi(folderId: string): Promise<GdriveDziInfo> {
+  return invoke<GdriveDziInfo>('gdrive_scan_dzi', { folderId });
+}
+
+export async function gdriveClearCache(): Promise<void> {
+  return invoke('gdrive_clear_cache');
 }

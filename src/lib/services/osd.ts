@@ -34,23 +34,57 @@ export function createViewer(element: HTMLElement): OpenSeadragon.Viewer {
 export function openSlide(viewer: OpenSeadragon.Viewer, slide: SlideInfo) {
   viewer.close();
 
-  if (slide.fileType === 'image') {
-    viewer.open({
-      type: 'image',
-      url: slideUrl(slide.path),
-    });
-  } else {
-    const baseDir = slide.path.replace(/\.dzi$/i, '_files');
-    viewer.open({
-      width: slide.width,
-      height: slide.height,
-      tileSize: slide.tileSize,
-      tileOverlap: slide.tileOverlap,
-      maxLevel: slide.levels - 1,
-      minLevel: 0,
-      getTileUrl: (level: number, x: number, y: number) => {
-        return slideUrl(`${baseDir}/${level}/${x}_${y}.${slide.format}`);
-      },
-    });
+  const source = slide.source ?? 'local';
+
+  switch (source) {
+    case 'local':
+      if (slide.fileType === 'image') {
+        viewer.open({
+          type: 'image',
+          url: slideUrl(slide.path),
+        });
+      } else {
+        const baseDir = slide.path.replace(/\.dzi$/i, '_files');
+        viewer.open({
+          width: slide.width,
+          height: slide.height,
+          tileSize: slide.tileSize,
+          tileOverlap: slide.tileOverlap,
+          maxLevel: slide.levels - 1,
+          minLevel: 0,
+          getTileUrl: (level: number, x: number, y: number) => {
+            return slideUrl(`${baseDir}/${level}/${x}_${y}.${slide.format}`);
+          },
+        });
+      }
+      break;
+
+    case 'url':
+      if (slide.fileType === 'image') {
+        viewer.open({ type: 'image', url: slide.remoteUrl! });
+      } else {
+        viewer.open(slide.remoteUrl!);
+      }
+      break;
+
+    case 'iiif':
+      viewer.open(slide.remoteUrl!);
+      break;
+
+    case 'gdrive': {
+      const base = `gdrive/${slide.gdriveCacheKey}`;
+      viewer.open({
+        width: slide.width,
+        height: slide.height,
+        tileSize: slide.tileSize,
+        tileOverlap: slide.tileOverlap,
+        maxLevel: slide.levels - 1,
+        minLevel: 0,
+        getTileUrl: (level: number, x: number, y: number) => {
+          return slideUrl(`/${base}/${level}/${x}_${y}.${slide.format}`);
+        },
+      });
+      break;
+    }
   }
 }
