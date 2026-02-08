@@ -1,0 +1,76 @@
+:root {
+  --bg-primary: #1a1a2e;
+  --bg-surface: #16213e;
+  --bg-elevated: #1e2a4a;
+  --bg-input: #0f1729;
+
+  --text-primary: #e0e0e8;
+  --text-secondary: #8892a4;
+  --text-muted: #5a6478;
+  --text-on-accent: #ffffff;
+
+  --accent: #4a9eff;
+  --accent-hover: #3a8eef;
+  --accent-muted: rgba(74, 158, 255, 0.15);
+
+  --border: #2a3550;
+  --border-focus: #4a9eff;
+
+  --success: #4caf80;
+  --warning: #e6a23c;
+  --danger: #e74c5e;
+
+  --anno-tumor: #e74c5e;
+  --anno-stroma: #4caf80;
+  --anno-necrosis: #e6a23c;
+  --anno-immune: #9c6ade;
+  --anno-default: #4a9eff;
+
+  --toolbar-height: 48px;
+  --statusbar-height: 28px;
+  --sidebar-width: 280px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+#app {
+  height: 100%;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
