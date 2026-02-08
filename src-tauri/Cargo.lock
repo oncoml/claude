@@ -5594,6 +5594,7 @@ name = "wsi-viewer"
 version = "0.1.0"
 dependencies = [
  "image",
+ "libc",
  "natord",
  "serde",
  "serde_json",

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Annotation } from '$lib/types';
-  import { LABEL_PRESETS } from '$lib/types';
+  import { labels } from '$lib/stores/labels.svelte';
   import { annotations } from '$lib/stores/annotations.svelte';
   import { polygonArea, formatArea } from '$lib/utils/geometry';
 
@@ -105,7 +105,7 @@
 
   {#if showLabelPicker}
     <div class="label-picker">
-      {#each LABEL_PRESETS as preset}
+      {#each labels.items as preset}
         <button
           class="picker-item"
           type="button"

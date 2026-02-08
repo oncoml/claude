@@ -1,4 +1,4 @@
-export type AppMode = 'view' | 'draw' | 'annotate' | 'filter' | 'volume';
+export type AppMode = 'view' | 'draw' | 'annotate' | 'filter' | 'volume' | 'ml';
 
 export type PixelFilterId =
   | 'hematoxylin'
@@ -63,3 +63,73 @@ export const LABEL_PRESETS: LabelPreset[] = [
   { name: 'Immune', color: '#9c6ade' },
   { name: 'Other', color: '#4a9eff' },
 ];
+
+// ML types
+
+export interface PythonEnvStatus {
+  venvExists: boolean;
+  packagesInstalled: boolean;
+  pythonPath: string;
+}
+
+export interface ModelMetadata {
+  modelType: string | null;
+  labels: string[] | null;
+  patchSize: number | null;
+  inputSize: number[] | null;
+  inputName: string;
+  inputShape: (number | string)[];
+  outputName: string;
+  outputShape: (number | string)[];
+}
+
+export interface MlProgressEvent {
+  current: number;
+  total: number;
+  message: string;
+  phase: string;
+}
+
+export interface MlRegion {
+  label: string;
+  color: string;
+  confidence: number;
+  points: Point[];
+}
+
+export interface InferenceSummary {
+  totalPatches: number;
+  positivePatches: number;
+  positiveRatio: number;
+  perLabel: Record<string, { count: number; avgConfidence: number }>;
+}
+
+export interface InferenceResult {
+  status: string;
+  slidePath: string;
+  modelType: string;
+  labels: string[];
+  isPositive: boolean;
+  regions: MlRegion[];
+  summary: InferenceSummary;
+}
+
+export interface BatchSlideResult {
+  slidePath: string;
+  slideName: string;
+  isPositive: boolean;
+  regions: MlRegion[];
+  summary: InferenceSummary | null;
+  error: string | null;
+}
+
+export interface InferenceRequest {
+  modelPath: string;
+  mode: 'single' | 'batch';
+  slidePath?: string;
+  batchFolder?: string;
+  patchSize?: number;
+  modelType?: string;
+  labels?: string[];
+  confidenceThreshold?: number;
+}

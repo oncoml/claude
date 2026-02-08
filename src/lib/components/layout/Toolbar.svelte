@@ -77,6 +77,7 @@
     { id: 'annotate', label: 'Annotate' },
     { id: 'filter', label: 'Filter' },
     { id: 'volume', label: '3D' },
+    { id: 'ml', label: 'ML' },
   ];
 </script>
 

@@ -6,6 +6,7 @@
   import Sidebar from '$lib/components/layout/Sidebar.svelte';
   import VolumeSidebar from '$lib/components/volume/VolumeSidebar.svelte';
   import FilterSidebar from '$lib/components/filters/FilterSidebar.svelte';
+  import MlSidebar from '$lib/components/ml/MlSidebar.svelte';
   import { slides } from '$lib/stores/slides.svelte';
   import { volume } from '$lib/stores/volume.svelte';
   import { mode } from '$lib/stores/mode.svelte';
@@ -16,6 +17,7 @@
   );
   let showVolumeSidebar = $derived(isVolumeMode && volume.loaded);
   let showFilterSidebar = $derived(!isVolumeMode && mode.current === 'filter' && slides.active);
+  let showMlSidebar = $derived(!isVolumeMode && mode.current === 'ml');
 
   let volumeViewer: VolumeViewer | undefined = $state();
 </script>
@@ -50,6 +52,9 @@
       {/if}
       {#if showFilterSidebar}
         <FilterSidebar />
+      {/if}
+      {#if showMlSidebar}
+        <MlSidebar />
       {/if}
     {/if}
   </main>

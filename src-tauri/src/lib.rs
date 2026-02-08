@@ -6,6 +6,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
+        .manage(commands::ml::MlProcessState::default())
         .register_uri_scheme_protocol("slide", |_app, request| {
             let uri = request.uri().to_string();
             let path = uri
@@ -42,6 +43,12 @@ pub fn run() {
             commands::annotations::load_annotations,
             commands::volume::scan_volume_folder,
             commands::volume::read_volume_slices,
+            commands::ml::check_python_env,
+            commands::ml::setup_python_env,
+            commands::ml::load_model_metadata,
+            commands::ml::run_inference,
+            commands::ml::cancel_inference,
+            commands::ml::export_json,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

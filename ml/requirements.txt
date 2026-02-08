@@ -1,0 +1,4 @@
+onnxruntime
+numpy
+Pillow
+scikit-image

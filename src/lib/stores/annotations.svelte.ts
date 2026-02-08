@@ -1,5 +1,5 @@
 import type { Annotation, DrawTool, Point } from '$lib/types';
-import { LABEL_PRESETS } from '$lib/types';
+import { labels } from './labels.svelte';
 
 class AnnotationsState {
   items: Annotation[] = $state([]);
@@ -8,8 +8,8 @@ class AnnotationsState {
   editingTextId: string | null = $state(null);
 
   activeTool: DrawTool | null = $state(null);
-  activeLabel: string = $state(LABEL_PRESETS[0].name);
-  activeColor: string = $state(LABEL_PRESETS[0].color);
+  activeLabel: string = $state(labels.items[0].name);
+  activeColor: string = $state(labels.items[0].color);
   drawingPoints: Point[] = $state([]);
 
   add(annotation: Annotation) {
