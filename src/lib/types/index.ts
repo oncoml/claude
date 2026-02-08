@@ -1,4 +1,15 @@
-export type AppMode = 'view' | 'draw' | 'annotate' | 'volume';
+export type AppMode = 'view' | 'draw' | 'annotate' | 'filter' | 'volume';
+
+export type PixelFilterId =
+  | 'hematoxylin'
+  | 'eosin'
+  | 'clahe'
+  | 'sobel'
+  | 'threshold'
+  | 'red'
+  | 'green'
+  | 'blue'
+  | 'removeBackground';
 
 export type DrawTool = 'polygon' | 'rect' | 'freehand';
 

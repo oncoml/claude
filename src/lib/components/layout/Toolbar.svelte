@@ -75,6 +75,7 @@
     { id: 'view', label: 'View' },
     { id: 'draw', label: 'Draw' },
     { id: 'annotate', label: 'Annotate' },
+    { id: 'filter', label: 'Filter' },
     { id: 'volume', label: '3D' },
   ];
 </script>

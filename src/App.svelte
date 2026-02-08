@@ -5,6 +5,7 @@
   import VolumeViewer from '$lib/components/viewer/VolumeViewer.svelte';
   import Sidebar from '$lib/components/layout/Sidebar.svelte';
   import VolumeSidebar from '$lib/components/volume/VolumeSidebar.svelte';
+  import FilterSidebar from '$lib/components/filters/FilterSidebar.svelte';
   import { slides } from '$lib/stores/slides.svelte';
   import { volume } from '$lib/stores/volume.svelte';
   import { mode } from '$lib/stores/mode.svelte';
@@ -14,6 +15,7 @@
     !isVolumeMode && (mode.current === 'draw' || mode.current === 'annotate')
   );
   let showVolumeSidebar = $derived(isVolumeMode && volume.loaded);
+  let showFilterSidebar = $derived(!isVolumeMode && mode.current === 'filter' && slides.active);
 
   let volumeViewer: VolumeViewer | undefined = $state();
 </script>
@@ -45,6 +47,9 @@
       {/if}
       {#if showAnnotationSidebar}
         <Sidebar />
+      {/if}
+      {#if showFilterSidebar}
+        <FilterSidebar />
       {/if}
     {/if}
   </main>
